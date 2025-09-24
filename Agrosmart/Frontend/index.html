@@ -1,0 +1,81 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AgroSmart Predictor</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+</head>
+<body class="bg-gray-100 flex items-center justify-center min-h-screen">
+    <div class="bg-white p-8 rounded-lg shadow-md w-full max-w-md">
+        <h1 class="text-3xl font-bold text-center mb-6 text-gray-800">AgroSmart AI Agent</h1>
+        
+        <div class="space-y-4">
+            <div>
+                <label for="soil" class="block text-sm font-medium text-gray-700">Soil (%):</label>
+                <input type="number" id="soil" value="22" class="mt-1 block w-full px-3 py-2 bg-white border border-gray-300 rounded-md shadow-sm focus:outline-none focus:ring-green-500 focus:border-green-500">
+            </div>
+            <div>
+                <label for="temp" class="block text-sm font-medium text-gray-700">Temp (°C):</label>
+                <input type="number" id="temp" value="32" class="mt-1 block w-full px-3 py-2 bg-white border border-gray-300 rounded-md shadow-sm focus:outline-none focus:ring-green-500 focus:border-green-500">
+            </div>
+            <div>
+                <label for="hum" class="block text-sm font-medium text-gray-700">Humidity (%):</label>
+                <input type="number" id="hum" value="40" class="mt-1 block w-full px-3 py-2 bg-white border border-gray-300 rounded-md shadow-sm focus:outline-none focus:ring-green-500 focus:border-green-500">
+            </div>
+            <div>
+                <label for="rain" class="block text-sm font-medium text-gray-700">Rain (mm):</label>
+                <input type="number" id="rain" value="0" class="mt-1 block w-full px-3 py-2 bg-white border border-gray-300 rounded-md shadow-sm focus:outline-none focus:ring-green-500 focus:border-green-500">
+            </div>
+        </div>
+        
+        <button id="predict-button" class="mt-6 w-full bg-green-600 text-white font-bold py-2 px-4 rounded-md hover:bg-green-700 focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-green-500 transition duration-150 ease-in-out">
+            Predict
+        </button>
+        
+        <div id="result-container" class="mt-6 p-4 bg-gray-50 rounded-md text-gray-700 whitespace-pre-wrap font-mono">
+            Click "Predict" to see the result.
+        </div>
+    </div>
+
+    <script>
+        document.getElementById('predict-button').addEventListener('click', async () => {
+            console.log("Predict button clicked!");
+            const resultContainer = document.getElementById('result-container');
+            resultContainer.innerText = "Getting prediction...";
+
+            const payload = {
+                soil: parseFloat(document.getElementById('soil').value),
+                temp: parseFloat(document.getElementById('temp').value),
+                hum: parseFloat(document.getElementById('hum').value),
+                rain: parseFloat(document.getElementById('rain').value),
+            };
+
+            console.log("Sending data to backend:", payload);
+
+            try {
+                // THE ONLY CHANGE IS HERE: Port 8000 is now 8001
+                const response = await fetch('http://localhost:8001/predict', {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify(payload)
+                });
+                
+                if (!response.ok) {
+                    throw new Error(`HTTP error! status: ${response.status}`);
+                }
+                
+                const data = await response.json();
+                resultContainer.innerText = JSON.stringify(data, null, 2);
+                console.log("Received response:", data);
+
+            } catch (error) {
+                console.error("Fetch Error:", error);
+                resultContainer.innerText = `Error: Could not connect to the backend.\n\nDetails:\n${error.message}`;
+            }
+        });
+    </script>
+</body>
+</html>
+
