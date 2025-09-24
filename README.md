@@ -48,3 +48,7 @@ AgroSmart/
 └── frontend/
     └── index.html        # The single-file frontend application
 └── README.md             # This file
+
+![WhatsApp Image 2025-09-24 at 22 58 23_943e3c45](https://github.com/user-attachments/assets/1f4b52f6-b332-4420-bb0e-c7b57580a394)
+![WhatsApp Image 2025-09-24 at 22 58 24_276253b9](https://github.com/user-attachments/assets/c3d6cdff-db65-4b10-affc-64142f95fa8b)
+
