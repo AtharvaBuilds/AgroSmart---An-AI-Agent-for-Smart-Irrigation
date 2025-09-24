@@ -8,15 +8,15 @@ Overview
 AgroSmart is a decision-support system designed for modern agriculture. A user enters key environmental data—such as soil moisture, temperature, humidity, and rainfall—into a user-friendly web interface. This data is processed by a backend server, which uses a trained Random Forest Classifier to predict the optimal irrigation status ("ON" or "OFF"). The recommendation is instantly displayed on the user's screen, providing an actionable, data-driven insight.
 
 Features
-Interactive UI: A sleek, modern "Control Panel" built with Tailwind CSS for entering environmental data.
+Interactive UI – A sleek, modern Control Panel built with Tailwind CSS that allows users to input environmental parameters like soil moisture, temperature, and humidity through intuitive forms.
 
-Real-time Predictions: Get instant irrigation recommendations ("ON" / "OFF") from the AI model.
+Real-time Predictions – The system instantly returns irrigation recommendations ("ON" / "OFF") based on AI model inference, eliminating waiting time.
 
-Prediction Confidence: The UI displays the model's confidence level (probability) for each prediction.
+Prediction Confidence – Each prediction is accompanied by a probability score, helping farmers gauge the certainty of the model’s decision.
 
-Full-Stack Architecture: A clear separation between the frontend (HTML/CSS/JS) and the backend (Python/FastAPI).
+Full-Stack Architecture – Clear separation between frontend (HTML/CSS/JS) and backend (Python/FastAPI), making the project scalable and maintainable.
 
-Extensible Model: The training script can be easily adapted to use different features or datasets.
+Extensible Model – Training scripts can be easily adapted to new datasets, allowing experimentation with additional environmental or sensor-based features.
 
 Tech Stack
 Component
